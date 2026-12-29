@@ -2,6 +2,7 @@
 
 import json
 import urllib.request
+import urllib.error
 import time
 import argparse
 from pathlib import Path
@@ -115,10 +116,32 @@ print("Waiting for Qwen...", flush=True)
 
 start = time.perf_counter()
 
-with urllib.request.urlopen(
-    request, timeout=3600
-) as response:
-    result = json.load(response)
+try:
+    with urllib.request.urlopen(
+        request, timeout=3600
+    ) as response:
+        result = json.load(response)
+
+except urllib.error.HTTPError as error:
+    error_body = error.read().decode(
+        "utf-8", errors="replace"
+    )
+
+    print("\nOLLAMA API ERROR")
+    print(f"HTTP status: {error.code}")
+    print(f"Reason: {error.reason}")
+    print(f"Model: {MODEL}")
+    print(f"Context: {args.context:,}")
+    print(f"Server response: {error_body}")
+
+    raise SystemExit(1) from error
+
+except urllib.error.URLError as error:
+    print("\nCONNECTION ERROR")
+    print(f"API URL: {API_URL}")
+    print(f"Reason: {error.reason}")
+
+    raise SystemExit(1) from error
 
 elapsed = time.perf_counter() - start
 
