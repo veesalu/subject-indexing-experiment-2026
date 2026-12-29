@@ -1,0 +1,9 @@
+Assign subject terms to this book.
+
+Provide the subject terms in Estonian.
+
+Return only a JSON object in the following format:
+
+{
+  "subjects": ["subject 1", "subject 2", "subject 3"]
+}
