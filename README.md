@@ -671,7 +671,7 @@ The availability of the source code supports methodological transparency and rep
 
 ## AI Assistance Disclosure
 
-OpenAI's ChatGPT was used as an AI-assisted development tool during the preparation of this repository.
+OpenAI's GPT-6.2 was used as an AI-assisted development tool during the preparation of this repository.
 
 Its contributions included troubleshooting and refactoring Python scripts, improving code portability, assisting with technical documentation, and drafting this README file. The research objectives, methodological decisions, experimental design and interpretation of the research results remain the responsibility of the researcher. ChatGPT is not used as the subject assignment model in the experimental workflow.
 
